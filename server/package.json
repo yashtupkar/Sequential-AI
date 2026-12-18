@@ -2,18 +2,45 @@
   "name": "server",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "app.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
-    "dev":"nodemon app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "build": "prisma generate",
+    "dev": "nodemon app.js",
+    "test": "node --test src/workers/*.test.js",
+    "check:openrouter": "node \"src/workers/worker test scripts/check-openrouter.js\"",
+    "check:search": "node \"src/workers/worker test scripts/check-search.js\"",
+    "check:scrape": "node \"src/workers/worker test scripts/check-scrape.js\"",
+    "check:subquery": "node \"src/workers/worker test scripts/check-subquery.js\"",
+    "check:fact-extractor": "node \"src/workers/worker test scripts/check-fact-extractor.js\"",
+    "check:evaluate": "node \"src/workers/worker test scripts/check-evaluate.js\"",
+    "check:synthesis": "node \"src/workers/worker test scripts/check-synthesis.js\"",
+    "check:vector-search": "node \"src/workers/worker test scripts/check-vector-search.js\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@prisma/adapter-pg": "^7.9.0",
+    "@prisma/client": "^7.9.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "axios": "^1.6.0",
+    "bullmq": "^5.81.2",
+    "cheerio": "^1.2.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "ioredis": "^5.11.1",
+    "jsonwebtoken": "^9.0.3",
+    "node-fetch": "^3.3.2",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "prisma": "^7.9.0"
   }
 }

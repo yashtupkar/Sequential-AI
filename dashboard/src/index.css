@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =============================================
+   TAILWIND V4 THEME MAPPINGS
+   ============================================= */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --popover: var(--popover);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* =============================================
+   SEQUENTIAL AI — DESIGN TOKENS
+   ============================================= */
+:root {
+  /* Light Theme — Crisp Slate & Pure White UI Library Palette */
+  --background: #F8FAFC;
+  --foreground: #09090B;
+  --card: #FFFFFF;
+  --card-foreground: #09090B;
+  --popover: #FFFFFF;
+  --popover-foreground: #09090B;
+  --primary: #F2541B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1F5F9;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #F1F5F9;
+  --accent-foreground: #0F172A;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #F2541B;
+  --radius: 0.5rem;
+
+  /* Sidebar tokens: crisp white with slate hairline */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0F172A;
+  --sidebar-primary: #F2541B;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F1F5F9;
+  --sidebar-accent-foreground: #09090B;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #F2541B;
+
+  /* Sequential brand tokens */
+  --seq-cream: #F8FAFC;
+  --seq-cream-2: #F1F5F9;
+  --seq-peach: #FFF1EB;
+  --seq-ink: #09090B;
+  --seq-ink-soft: #475569;
+  --seq-muted: #64748B;
+  --seq-orange: #F2541B;
+  --seq-orange-2: #FF7A3D;
+  --seq-orange-soft: rgba(242, 84, 27, 0.1);
+  --seq-lime: #CFF23A;
+  --seq-lime-ink: #16210A;
+  --seq-lime-soft: rgba(207, 242, 58, 0.15);
+  --seq-purple: #C23DBE;
+  --seq-violet: #6B3DFF;
+  --seq-grad: linear-gradient(90deg, #FF9245 0%, #F2541B 30%, #C23DBE 65%, #6B3DFF 100%);
+  --seq-btn-grad: linear-gradient(135deg, #FF7A3D 0%, #F2541B 100%);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+.dark {
+  /* Dark Theme — Clean Zinc & Deep Black Palette */
+  --background: #0c0c0e; /* Slightly lighter than sidebar */
+  --foreground: #f4f4f5; /* Zinc-100 */
+  --card: #121215;       /* Refined zinc/black card surface */
+  --card-foreground: #f4f4f5;
+  --popover: #121215;
+  --popover-foreground: #f4f4f5;
+  --primary: #F2541B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #18181b; /* Zinc-900 */
+  --secondary-foreground: #f4f4f5;
+  --muted: #18181b;      /* Zinc-900 */
+  --muted-foreground: #a1a1aa; /* Zinc-400 */
+  --accent: #1c1c20;
+  --accent-foreground: #f4f4f5;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #202024;     /* Crisp subtle dark zinc border */
+  --input: #202024;
+  --ring: #F2541B;
+  --radius: 0.5rem;
+
+  /* Sidebar dark tokens — Deep Zinc-950 / True Black */
+  --sidebar: #08080a;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-primary: #F2541B;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #121215;
+  --sidebar-accent-foreground: #f4f4f5;
+  --sidebar-border: #17171a;
+  --sidebar-ring: #F2541B;
+}
+
+/* =============================================
+   BASE STYLES
+   ============================================= */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Ensure all popovers & dialogs are completely solid */
+[data-slot="popover-content"],
+[data-slot="dropdown-menu-content"],
+[data-slot="select-content"],
+[data-slot="dialog-content"],
+[role="dialog"],
+[role="menu"] {
+  background-color: var(--popover) !important;
+  color: var(--popover-foreground) !important;
+  opacity: 1 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--muted-foreground); border-radius: 4px; opacity: 0.2; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(242, 84, 27, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(242, 84, 27, 0.4); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+/* Sequential gradient bar & button */
+.seq-gradient-bar {
+  background: var(--seq-grad);
+}
+
+.seq-btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 500;
+  border-radius: var(--radius);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.seq-btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+.seq-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Focus rings */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+}
