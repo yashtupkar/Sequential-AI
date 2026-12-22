@@ -38,6 +38,16 @@ export interface CreateTaskRequest {
    * Structured output specification for the task.
    */
   taskSpec?: Record<string, any>;
+
+  /**
+   * Output format for the synthesized response.
+   */
+  responseFormat?: "markdown" | "json";
+
+  /**
+   * Whether to include reasoning trace (`basis`) in the task output.
+   */
+  includeTrace?: boolean;
 }
 
 export interface Task {
@@ -50,7 +60,10 @@ export interface Task {
 }
 
 export interface TaskOutput {
-  data: Record<string, any>;
+  type?: "markdown" | "json" | string;
+  content?: any;
+  basis?: any[];
+  data?: Record<string, any>;
 }
 
 export interface TaskExecution {

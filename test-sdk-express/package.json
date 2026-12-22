@@ -7,6 +7,7 @@
     "start": "node index.js"
   },
   "dependencies": {
+    "@sequential-ai/sdk": "^0.1.0",
     "express": "^4.21.2"
   }
 }

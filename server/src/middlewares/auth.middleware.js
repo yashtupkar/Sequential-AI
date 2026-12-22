@@ -95,10 +95,14 @@ const authenticateApiKey = async (req, res, next) => {
  */
 const protectOrApiKey = async (req, res, next) => {
   try {
-    const rawKey = req.headers["x-api-key"];
     const authHeader = req.headers.authorization;
+    const bearerToken = authHeader && authHeader.startsWith("Bearer ")
+      ? authHeader.split(" ")[1]
+      : null;
+    // Accept API keys via x-api-key header OR Authorization: Bearer <api-key> (when not a 3-part JWT)
+    const rawKey = req.headers["x-api-key"] || (bearerToken && bearerToken.split(".").length !== 3 ? bearerToken : null);
     
-    // 1. Try API Key Auth first if x-api-key is explicitly provided
+    // 1. Try API Key Auth first if x-api-key or non-JWT Bearer key is provided
     if (rawKey) {
       const keyHash = crypto.createHash("sha256").update(rawKey).digest("hex");
       const apiKey = await prisma.apiKey.findUnique({ where: { keyHash } });
